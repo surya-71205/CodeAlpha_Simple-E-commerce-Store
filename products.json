@@ -1,0 +1,74 @@
+[
+  {
+    "id": "nb-01",
+    "name": "Ruled Hardcover Notebook (A5)",
+    "category": "Stationery",
+    "price": 249,
+    "stock": 18,
+    "description": "192 pages of 100gsm cream paper with stitched binding, ribbon bookmark, and elastic closure.",
+    "image": "data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 240'%3E%3Crect width='320' height='240' fill='%23f1f1ee'/%3E%3Crect x='98' y='44' width='124' height='152' rx='4' fill='%23ffffff' stroke='%2318181b' stroke-width='2'/%3E%3Cline x1='116' y1='44' x2='116' y2='196' stroke='%23d4d4d8' stroke-width='2'/%3E%3Cline x1='132' y1='84' x2='202' y2='84' stroke='%2371717a' stroke-width='2'/%3E%3Cline x1='132' y1='106' x2='202' y2='106' stroke='%2371717a' stroke-width='2'/%3E%3Cline x1='132' y1='128' x2='184' y2='128' stroke='%2371717a' stroke-width='2'/%3E%3C/svg%3E"
+  },
+  {
+    "id": "cb-02",
+    "name": "Braided USB-C Cable (1.5m)",
+    "category": "Electronics",
+    "price": 399,
+    "stock": 12,
+    "description": "Durable nylon-braided USB-C to USB-C cable supporting 60W charging and USB 2.0 data transfer.",
+    "image": "data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 240'%3E%3Crect width='320' height='240' fill='%23f1f1ee'/%3E%3Cpath d='M90 156 C90 90, 230 90, 230 156' fill='none' stroke='%2318181b' stroke-width='4'/%3E%3Crect x='78' y='156' width='24' height='32' rx='3' fill='%23ffffff' stroke='%2318181b' stroke-width='2'/%3E%3Crect x='218' y='156' width='24' height='32' rx='3' fill='%23ffffff' stroke='%2318181b' stroke-width='2'/%3E%3Crect x='84' y='188' width='12' height='10' fill='%2371717a'/%3E%3Crect x='224' y='188' width='12' height='10' fill='%2371717a'/%3E%3C/svg%3E"
+  },
+  {
+    "id": "mg-03",
+    "name": "Matte Ceramic Mug (320ml)",
+    "category": "Kitchen",
+    "price": 329,
+    "stock": 9,
+    "description": "Stoneware coffee and tea mug with a thick heat-retaining wall. Dishwasher and microwave safe.",
+    "image": "data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 240'%3E%3Crect width='320' height='240' fill='%23f1f1ee'/%3E%3Crect x='100' y='72' width='100' height='108' rx='6' fill='%23ffffff' stroke='%2318181b' stroke-width='2'/%3E%3Cpath d='M200 94 H222 A18 18 0 0 1 222 146 H200' fill='none' stroke='%2318181b' stroke-width='2'/%3E%3Cline x1='100' y1='90' x2='200' y2='90' stroke='%23d4d4d8' stroke-width='2'/%3E%3C/svg%3E"
+  },
+  {
+    "id": "lp-04",
+    "name": "Minimal Desk Study Lamp",
+    "category": "Lighting",
+    "price": 1299,
+    "stock": 6,
+    "description": "Compact metal task lamp with an adjustable neck, warm-white LED bulb included, and inline switch.",
+    "image": "data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 240'%3E%3Crect width='320' height='240' fill='%23f1f1ee'/%3E%3Crect x='110' y='182' width='100' height='12' rx='3' fill='%23ffffff' stroke='%2318181b' stroke-width='2'/%3E%3Cpath d='M160 182 L134 114 L182 78' fill='none' stroke='%2318181b' stroke-width='2.5'/%3E%3Cpolygon points='168,66 216,84 198,112 160,92' fill='%23ffffff' stroke='%2318181b' stroke-width='2'/%3E%3C/svg%3E"
+  },
+  {
+    "id": "pn-05",
+    "name": "Gel Ink Pen Pack (Set of 5)",
+    "category": "Stationery",
+    "price": 149,
+    "stock": 25,
+    "description": "0.5mm fine-point black gel pens with quick-dry smudge-resistant ink for notes and exams.",
+    "image": "data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 240'%3E%3Crect width='320' height='240' fill='%23f1f1ee'/%3E%3Crect x='114' y='52' width='12' height='136' rx='2' fill='%23ffffff' stroke='%2318181b' stroke-width='2'/%3E%3Crect x='142' y='52' width='12' height='136' rx='2' fill='%23ffffff' stroke='%2318181b' stroke-width='2'/%3E%3Crect x='170' y='52' width='12' height='136' rx='2' fill='%23ffffff' stroke='%2318181b' stroke-width='2'/%3E%3Crect x='198' y='52' width='12' height='136' rx='2' fill='%23ffffff' stroke='%2318181b' stroke-width='2'/%3E%3Cline x1='114' y1='76' x2='126' y2='76' stroke='%2318181b' stroke-width='2'/%3E%3Cline x1='142' y1='76' x2='154' y2='76' stroke='%2318181b' stroke-width='2'/%3E%3Cline x1='170' y1='76' x2='182' y2='76' stroke='%2318181b' stroke-width='2'/%3E%3Cline x1='198' y1='76' x2='210' y2='76' stroke='%2318181b' stroke-width='2'/%3E%3C/svg%3E"
+  },
+  {
+    "id": "bt-06",
+    "name": "Insulated Steel Bottle (750ml)",
+    "category": "Everyday",
+    "price": 649,
+    "stock": 10,
+    "description": "Double-walled 304 stainless steel bottle that keeps water cold for 18 hours with a leak-proof cap.",
+    "image": "data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 240'%3E%3Crect width='320' height='240' fill='%23f1f1ee'/%3E%3Crect x='138' y='44' width='44' height='18' rx='2' fill='%23d4d4d8' stroke='%2318181b' stroke-width='2'/%3E%3Crect x='128' y='62' width='64' height='134' rx='8' fill='%23ffffff' stroke='%2318181b' stroke-width='2'/%3E%3Cline x1='128' y1='90' x2='192' y2='90' stroke='%23d4d4d8' stroke-width='2'/%3E%3C/svg%3E"
+  },
+  {
+    "id": "tb-07",
+    "name": "Heavy Canvas Tote Bag",
+    "category": "Accessories",
+    "price": 449,
+    "stock": 14,
+    "description": "12oz unbleached cotton canvas tote sized to fit a 15-inch laptop, charger, and notebooks.",
+    "image": "data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 240'%3E%3Crect width='320' height='240' fill='%23f1f1ee'/%3E%3Cpath d='M126 88 V66 A34 34 0 0 1 194 66 V88' fill='none' stroke='%2318181b' stroke-width='2'/%3E%3Crect x='98' y='88' width='124' height='108' rx='3' fill='%23ffffff' stroke='%2318181b' stroke-width='2'/%3E%3Crect x='136' y='118' width='48' height='36' fill='none' stroke='%23d4d4d8' stroke-width='2'/%3E%3C/svg%3E"
+  },
+  {
+    "id": "st-08",
+    "name": "Aluminum Laptop Stand",
+    "category": "Workspace",
+    "price": 899,
+    "stock": 7,
+    "description": "Foldable anodized aluminum riser with non-slip silicone pads for 13 to 16-inch laptops.",
+    "image": "data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 240'%3E%3Crect width='320' height='240' fill='%23f1f1ee'/%3E%3Cline x1='86' y1='176' x2='234' y2='176' stroke='%2318181b' stroke-width='3'/%3E%3Cline x1='102' y1='110' x2='224' y2='156' stroke='%2318181b' stroke-width='3'/%3E%3Cline x1='176' y1='138' x2='176' y2='176' stroke='%2371717a' stroke-width='2'/%3E%3C/svg%3E"
+  }
+]

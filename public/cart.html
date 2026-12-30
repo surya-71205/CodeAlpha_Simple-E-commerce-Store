@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cart &amp; Checkout | Everyday Goods</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="brand">Everyday Goods</a>
+      <nav aria-label="Primary">
+        <ul class="nav-list">
+          <li><a href="/">Catalog</a></li>
+          <li><a href="/cart.html" aria-current="page">Cart (<span id="nav-cart-count">0</span>)</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="page-head">
+      <h1>Shopping Cart</h1>
+    </div>
+
+    <div id="status-banner" class="status-banner" role="status" aria-live="polite" hidden></div>
+
+    <section id="cart-section" aria-label="Cart items and checkout">
+      <p class="muted">Loading cart...</p>
+    </section>
+
+    <section id="order-summary" class="panel" aria-labelledby="order-summary-heading" hidden></section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>
