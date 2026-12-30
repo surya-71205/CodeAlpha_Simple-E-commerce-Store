@@ -79,6 +79,28 @@ a {
   font-weight: 600;
 }
 
+.nav-auth-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.nav-user {
+  font-size: 0.9375rem;
+  color: #52525b;
+}
+
+.link-btn {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  padding: 0.25rem 0;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
 main {
   padding-block: 1.75rem 3rem;
 }
@@ -484,7 +506,8 @@ h2 {
   background-color: #fef2f2 !important;
 }
 
-:is(:user-invalid, .user-invalid-fallback) + .error-msg {
+:is(:user-invalid, .user-invalid-fallback) + .error-msg,
+.field:has(:is(:user-invalid, .user-invalid-fallback)) .error-msg {
   display: block;
 }
 
@@ -501,4 +524,36 @@ h2 {
 
 .summary-actions {
   margin-block-start: 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.625rem;
+}
+
+.auth-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+@media (min-width: 720px) {
+  .auth-layout {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.password-row {
+  display: flex;
+  gap: 0.5rem;
+  align-items: stretch;
+}
+
+.password-row input {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+}
+
+.toggle-pw-btn {
+  min-height: 44px;
+  padding-inline: 0.75rem;
 }

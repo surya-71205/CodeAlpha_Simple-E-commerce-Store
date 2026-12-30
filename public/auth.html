@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login &amp; Register | Everyday Goods</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="brand">Everyday Goods</a>
+      <nav aria-label="Primary">
+        <ul class="nav-list">
+          <li><a href="/">Catalog</a></li>
+          <li><a href="/cart.html">Cart (<span id="nav-cart-count">0</span>)</a></li>
+          <li id="nav-auth-item"><a href="/auth.html" aria-current="page">Login</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="page-head">
+      <h1>Account</h1>
+      <p class="muted">Sign in or create a simple account to save your details.</p>
+    </div>
+
+    <div id="status-banner" class="status-banner" role="status" aria-live="polite" hidden></div>
+
+    <section id="auth-section" aria-label="Login and registration">
+      <p class="muted">Loading account options...</p>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>

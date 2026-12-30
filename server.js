@@ -1,12 +1,14 @@
 const express = require('express');
 const fs = require('fs');
 const path = require('path');
+const crypto = require('crypto');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
 
 const PRODUCTS_FILE = path.join(__dirname, 'products.json');
 const ORDERS_FILE = path.join(__dirname, 'orders.json');
+const USERS_FILE = path.join(__dirname, 'users.json');
 
 app.use(express.json());
 app.use(express.static(path.join(__dirname, 'public')));
@@ -20,6 +22,21 @@ function readJson(filePath, fallback) {
 
 function writeJson(filePath, data) {
   fs.writeFileSync(filePath, JSON.stringify(data, null, 2) + '\n', 'utf8');
+}
+
+// Hash and verify passwords with a per-user random salt using scrypt
+function hashPassword(password) {
+  const salt = crypto.randomBytes(16).toString('hex');
+  const derived = crypto.scryptSync(password, salt, 64).toString('hex');
+  return `${salt}:${derived}`;
+}
+
+function verifyPassword(password, storedHash) {
+  const [salt, keyHex] = String(storedHash || '').split(':');
+  if (!salt || !keyHex) return false;
+  const derived = crypto.scryptSync(password, salt, 64);
+  const keyBuf = Buffer.from(keyHex, 'hex');
+  return keyBuf.length === derived.length && crypto.timingSafeEqual(derived, keyBuf);
 }
 
 // GET /api/products - list all products
@@ -109,9 +126,13 @@ app.post('/api/orders', (req, res) => {
 
     // Append order to orders.json
     const orders = readJson(ORDERS_FILE, []);
+    const userId = typeof req.body?.userId === 'string' && req.body.userId.trim()
+      ? req.body.userId.trim()
+      : null;
     const order = {
       id: 'ORD-' + Date.now().toString(36).toUpperCase(),
       createdAt: new Date().toISOString(),
+      ...(userId ? { userId } : {}),
       customer: { name, address },
       items: orderItems,
       total
@@ -122,6 +143,70 @@ app.post('/api/orders', (req, res) => {
     res.status(201).json({ order });
   } catch (err) {
     res.status(500).json({ error: 'Failed to process order.' });
+  }
+});
+
+// POST /api/register - create a new user account
+app.post('/api/register', (req, res) => {
+  try {
+    const name = typeof req.body?.name === 'string' ? req.body.name.trim() : '';
+    const email = typeof req.body?.email === 'string' ? req.body.email.trim().toLowerCase() : '';
+    const password = typeof req.body?.password === 'string' ? req.body.password : '';
+
+    if (name.length < 2) {
+      return res.status(400).json({ error: 'Please enter a valid full name.' });
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      return res.status(400).json({ error: 'Please enter a valid email address.' });
+    }
+    if (password.length < 6) {
+      return res.status(400).json({ error: 'Password must be at least 6 characters.' });
+    }
+
+    const users = readJson(USERS_FILE, []);
+    if (users.some((u) => u.email === email)) {
+      return res.status(400).json({ error: 'An account with this email already exists.' });
+    }
+
+    const user = {
+      id: 'USR-' + Date.now().toString(36).toUpperCase(),
+      name,
+      email,
+      passwordHash: hashPassword(password),
+      createdAt: new Date().toISOString()
+    };
+    users.push(user);
+    writeJson(USERS_FILE, users);
+
+    res.status(201).json({
+      user: { id: user.id, name: user.name, email: user.email }
+    });
+  } catch (err) {
+    res.status(500).json({ error: 'Failed to register user.' });
+  }
+});
+
+// POST /api/login - verify credentials and return public user fields
+app.post('/api/login', (req, res) => {
+  try {
+    const email = typeof req.body?.email === 'string' ? req.body.email.trim().toLowerCase() : '';
+    const password = typeof req.body?.password === 'string' ? req.body.password : '';
+
+    if (!email || !password) {
+      return res.status(401).json({ error: 'Invalid email or password.' });
+    }
+
+    const users = readJson(USERS_FILE, []);
+    const user = users.find((u) => u.email === email);
+    if (!user || !verifyPassword(password, user.passwordHash)) {
+      return res.status(401).json({ error: 'Invalid email or password.' });
+    }
+
+    res.json({
+      user: { id: user.id, name: user.name, email: user.email }
+    });
+  } catch (err) {
+    res.status(500).json({ error: 'Failed to log in.' });
   }
 });
 

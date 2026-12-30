@@ -1,4 +1,49 @@
 const CART_KEY = 'simple_store_cart';
+const USER_KEY = 'simple_store_user';
+
+// Auth persistence helpers
+function loadUser() {
+  try {
+    const raw = localStorage.getItem(USER_KEY);
+    const parsed = raw ? JSON.parse(raw) : null;
+    return parsed && typeof parsed.id === 'string' ? parsed : null;
+  } catch {
+    return null;
+  }
+}
+
+function saveUser(user) {
+  if (user) {
+    localStorage.setItem(USER_KEY, JSON.stringify(user));
+  } else {
+    localStorage.removeItem(USER_KEY);
+  }
+  updateNavAuth();
+}
+
+function updateNavAuth() {
+  const item = document.getElementById('nav-auth-item');
+  if (!item) return;
+  const user = loadUser();
+
+  if (user) {
+    item.innerHTML = `
+      <span class="nav-auth-wrap">
+        <span class="nav-user">${escapeHtml(user.name)}</span>
+        <button type="button" id="nav-logout-btn" class="link-btn">Logout</button>
+      </span>
+    `;
+    document.getElementById('nav-logout-btn')?.addEventListener('click', () => {
+      saveUser(null);
+      showStatus('You have been logged out.');
+      const authSection = document.getElementById('auth-section');
+      if (authSection) initAuthPage(authSection);
+    });
+  } else {
+    const onAuthPage = window.location.pathname.endsWith('/auth.html');
+    item.innerHTML = `<a href="/auth.html"${onAuthPage ? ' aria-current="page"' : ''}>Login</a>`;
+  }
+}
 
 // Format numeric INR amounts cleanly (e.g., ₹1,299)
 function formatINR(amount) {
@@ -438,6 +483,13 @@ async function initCartPage(cartSection) {
     if (!form) return;
     setupFormValidation(form);
 
+    // Prefill buyer name from signed-in user if empty
+    const currentUser = loadUser();
+    const nameEl = document.getElementById('buyer-name');
+    if (currentUser && nameEl && !nameEl.value) {
+      nameEl.value = currentUser.name;
+    }
+
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
 
@@ -456,9 +508,11 @@ async function initCartPage(cartSection) {
       submitBtn.disabled = true;
       submitBtn.textContent = 'Placing order...';
 
+      const activeUser = loadUser();
       const payload = {
         name: nameInput.value.trim(),
         address: addrInput.value.trim(),
+        ...(activeUser ? { userId: activeUser.id } : {}),
         items: loadCart().map((item) => ({ id: item.id, qty: item.qty }))
       };
 
@@ -564,9 +618,246 @@ async function initCartPage(cartSection) {
   renderCart();
 }
 
+// Page 4: Login & Registration (/auth.html)
+function initAuthPage(authSection) {
+  const currentUser = loadUser();
+  if (currentUser) {
+    authSection.innerHTML = `
+      <div class="panel">
+        <h2>Signed in</h2>
+        <div class="summary-meta">
+          <div><strong>Name:</strong> ${escapeHtml(currentUser.name)}</div>
+          <div><strong>Email:</strong> ${escapeHtml(currentUser.email)}</div>
+          <div><strong>User ID:</strong> ${escapeHtml(currentUser.id)}</div>
+        </div>
+        <div class="summary-actions">
+          <a href="/" class="btn">Browse catalog</a>
+          <a href="/cart.html" class="btn btn-secondary">Go to cart</a>
+          <button id="auth-logout-btn" type="button" class="btn btn-secondary">Logout</button>
+        </div>
+      </div>
+    `;
+    document.getElementById('auth-logout-btn')?.addEventListener('click', () => {
+      saveUser(null);
+      showStatus('You have been logged out.');
+      initAuthPage(authSection);
+    });
+    return;
+  }
+
+  authSection.innerHTML = `
+    <div class="auth-layout">
+      <div class="panel">
+        <h2 id="login-heading">Login</h2>
+        <form id="login-form" aria-labelledby="login-heading">
+          <div class="field">
+            <label for="login-email">Email</label>
+            <input
+              id="login-email"
+              name="email"
+              type="email"
+              autocomplete="username"
+              spellcheck="false"
+              required
+              data-error="login-email-error"
+              data-empty-msg="Please enter a valid email address."
+            >
+            <div id="login-email-error" class="error-msg">Error: Enter a valid email address.</div>
+          </div>
+
+          <div class="field">
+            <label for="login-password">Password</label>
+            <div class="password-row">
+              <input
+                id="login-password"
+                name="password"
+                type="password"
+                autocomplete="current-password"
+                minlength="6"
+                required
+                data-error="login-password-error"
+                data-empty-msg="Please enter your password (at least 6 characters)."
+              >
+              <button
+                type="button"
+                class="btn btn-secondary toggle-pw-btn"
+                data-target="login-password"
+                aria-pressed="false"
+                aria-label="Show password"
+              >Show</button>
+            </div>
+            <div id="login-password-error" class="error-msg">Error: Enter your password (at least 6 characters).</div>
+          </div>
+
+          <button id="login-submit-btn" type="submit" class="btn">Sign in</button>
+        </form>
+      </div>
+
+      <div class="panel">
+        <h2 id="register-heading">Register</h2>
+        <form id="register-form" aria-labelledby="register-heading">
+          <div class="field">
+            <label for="reg-name">Full name</label>
+            <input
+              id="reg-name"
+              name="name"
+              type="text"
+              autocomplete="name"
+              minlength="2"
+              required
+              data-error="reg-name-error"
+              data-empty-msg="Please enter at least 2 characters for your name."
+            >
+            <div id="reg-name-error" class="error-msg">Error: Enter your full name (at least 2 characters).</div>
+          </div>
+
+          <div class="field">
+            <label for="reg-email">Email</label>
+            <input
+              id="reg-email"
+              name="email"
+              type="email"
+              autocomplete="username"
+              spellcheck="false"
+              required
+              data-error="reg-email-error"
+              data-empty-msg="Please enter a valid email address."
+            >
+            <div id="reg-email-error" class="error-msg">Error: Enter a valid email address.</div>
+          </div>
+
+          <div class="field">
+            <label for="reg-password">Password</label>
+            <span id="reg-pw-hint" class="hint">At least 6 characters.</span>
+            <div class="password-row">
+              <input
+                id="reg-password"
+                name="password"
+                type="password"
+                autocomplete="new-password"
+                minlength="6"
+                required
+                aria-describedby="reg-pw-hint"
+                data-error="reg-password-error"
+                data-empty-msg="Password must be at least 6 characters."
+              >
+              <button
+                type="button"
+                class="btn btn-secondary toggle-pw-btn"
+                data-target="reg-password"
+                aria-pressed="false"
+                aria-label="Show password"
+              >Show</button>
+            </div>
+            <div id="reg-password-error" class="error-msg">Error: Password must be at least 6 characters.</div>
+          </div>
+
+          <button id="register-submit-btn" type="submit" class="btn">Create account</button>
+        </form>
+      </div>
+    </div>
+  `;
+
+  authSection.querySelectorAll('.toggle-pw-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const input = document.getElementById(btn.dataset.target);
+      if (!input) return;
+      const show = input.type === 'password';
+      input.type = show ? 'text' : 'password';
+      btn.setAttribute('aria-pressed', String(show));
+      btn.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
+      btn.textContent = show ? 'Hide' : 'Show';
+    });
+  });
+
+  const loginForm = document.getElementById('login-form');
+  const registerForm = document.getElementById('register-form');
+  setupFormValidation(loginForm);
+  setupFormValidation(registerForm);
+
+  loginForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const emailEl = document.getElementById('login-email');
+    const pwEl = document.getElementById('login-password');
+    const submitBtn = document.getElementById('login-submit-btn');
+
+    if (!loginForm.reportValidity()) {
+      loginForm.querySelector(':invalid')?.focus();
+      return;
+    }
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Signing in...';
+    try {
+      const res = await fetch('/api/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: emailEl.value.trim(), password: pwEl.value })
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        showStatus(data.error || 'Login failed.', true);
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Sign in';
+        return;
+      }
+      saveUser(data.user);
+      showStatus(`Signed in as ${data.user.name}.`);
+      initAuthPage(authSection);
+    } catch {
+      showStatus('Network error while signing in.', true);
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Sign in';
+    }
+  });
+
+  registerForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const nameEl = document.getElementById('reg-name');
+    const emailEl = document.getElementById('reg-email');
+    const pwEl = document.getElementById('reg-password');
+    const submitBtn = document.getElementById('register-submit-btn');
+
+    nameEl.setCustomValidity(nameEl.value.trim().length >= 2 ? '' : 'Enter at least 2 characters.');
+    if (!registerForm.reportValidity()) {
+      registerForm.querySelector(':invalid')?.focus();
+      return;
+    }
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Creating account...';
+    try {
+      const res = await fetch('/api/register', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: nameEl.value.trim(),
+          email: emailEl.value.trim(),
+          password: pwEl.value
+        })
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        showStatus(data.error || 'Registration failed.', true);
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Create account';
+        return;
+      }
+      saveUser(data.user);
+      showStatus(`Account created. Signed in as ${data.user.name}.`);
+      initAuthPage(authSection);
+    } catch {
+      showStatus('Network error while registering.', true);
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Create account';
+    }
+  });
+}
+
 // Boot whichever page is active
 document.addEventListener('DOMContentLoaded', () => {
   updateNavCount();
+  updateNavAuth();
 
   const gridEl = document.getElementById('product-grid');
   if (gridEl) initCatalogPage(gridEl);
@@ -576,4 +867,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const cartSection = document.getElementById('cart-section');
   if (cartSection) initCartPage(cartSection);
+
+  const authSection = document.getElementById('auth-section');
+  if (authSection) initAuthPage(authSection);
 });
